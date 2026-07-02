@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sahee Designs Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Montserrat', sans-serif;
+    background:#090909;
+    color:#fff;
+}
+
+:root{
+    --gold:#f0ad24;
+    --dark:#090909;
+    --soft:#bdbdbd;
+    --border:rgba(240,173,36,0.35);
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:82%;
+    margin:auto;
+}
+
+/* HEADER */
+header{
+    width:100%;
+    background:#050505;
+    padding:18px 0;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 20px rgba(0,0,0,0.7);
+}
+
+.navbar{
+    width:92%;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo img{
+    width:155px;
+}
+
+.nav-links{
+    display:flex;
+    gap:45px;
+    list-style:none;
+}
+
+.nav-links a{
+    font-size:14px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:var(--gold);
+}
+
+.nav-links a.active::after{
+    content:"";
+    display:block;
+    width:100%;
+    height:3px;
+    background:var(--gold);
+    margin-top:8px;
+    border-radius:5px;
+}
+
+.talk-btn{
+    background:linear-gradient(135deg,#f6bd3d,#d89516);
+    color:#111;
+    padding:14px 28px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:14px;
+}
+
+/* HERO */
+.hero{
+    min-height:620px;
+    background:
+        radial-gradient(circle at 15% 60%, rgba(240,173,36,0.15), transparent 22%),
+        radial-gradient(circle at 88% 60%, rgba(240,173,36,0.18), transparent 25%),
+        linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.86) 42%, rgba(0,0,0,0.25) 100%),
+        url("images/hero.png");
+    background-size:cover;
+    background-position:center right;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"SD";
+    position:absolute;
+    font-size:210px;
+    font-weight:800;
+    color:transparent;
+    -webkit-text-stroke:1px rgba(240,173,36,0.13);
+    top:90px;
+    left:38%;
+    z-index:1;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    right:-90px;
+    bottom:0;
+    width:420px;
+    height:160px;
+    background:linear-gradient(135deg, transparent, rgba(240,173,36,0.9));
+    clip-path:polygon(25% 20%,100% 0,100% 100%,0 100%);
+    opacity:0.7;
+}
+
+.hero-content{
+    width:82%;
+    margin:auto;
+    padding-top:80px;
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h4{
+    color:var(--gold);
+    font-size:21px;
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+.hero-content h1{
+    font-size:62px;
+    line-height:1;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+
+.hero-content h1 span{
+    color:var(--gold);
+}
+
+.script{
+    font-family:'Great Vibes', cursive;
+    font-size:45px;
+    font-weight:400;
+    margin-bottom:25px;
+}
+
+.hero-content p{
+    max-width:460px;
+    font-size:17px;
+    line-height:1.7;
+    color:#eeeeee;
+    margin-bottom:28px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    margin-bottom:28px;
+}
+
+.btn{
+    padding:15px 35px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.btn-gold{
+    background:linear-gradient(135deg,#f6bd3d,#d89516);
+    color:#111;
+}
+
+.btn-outline{
+    border:1px solid var(--gold);
+    color:#fff;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+.socials{
+    display:flex;
+    gap:18px;
+}
+
+.socials a{
+    width:42px;
+    height:42px;
+    border:2px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    font-weight:700;
+    font-size:13px;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    background:var(--gold);
+    color:#111;
+}
+
+/* ABOUT FLOAT CARD */
+.about-card{
+    width:82%;
+    margin:-45px auto 0;
+    background:rgba(16,16,16,0.95);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:28px 55px;
+    display:grid;
+    grid-template-columns:260px 1fr 330px;
+    gap:45px;
+    align-items:center;
+    position:relative;
+    z-index:5;
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+.about-img-box{
+    position:relative;
+    border:2px solid var(--gold);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.about-img-box img{
+    width:100%;
+    display:block;
+}
+
+.signature{
+    position:absolute;
+    right:15px;
+    bottom:5px;
+    font-family:'Great Vibes', cursive;
+    color:var(--gold);
+    font-size:42px;
+}
+
+.small-title{
+    color:var(--gold);
+    font-size:13px;
+    letter-spacing:2px;
+    margin-bottom:8px;
+    font-weight:700;
+}
+
+.about-text h2{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.about-text p{
+    color:#d2d2d2;
+    font-size:14px;
+    line-height:1.7;
+    margin-bottom:18px;
+}
+
+.cv-btn{
+    display:inline-block;
+    border:1px solid var(--gold);
+    padding:12px 32px;
+    border-radius:7px;
+    font-size:13px;
+}
+
+.contact-details{
+    border-left:1px solid rgba(255,255,255,0.25);
+    padding-left:45px;
+}
+
+.detail{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin:22px 0;
+}
+
+.detail-icon{
+    width:42px;
+    height:42px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    font-size:18px;
+}
+
+.detail h4{
+    color:var(--gold);
+    font-size:12px;
+    margin-bottom:4px;
+}
+
+.detail p{
+    color:#fff;
+    font-size:14px;
+}
+
+/* PORTFOLIO */
+.portfolio{
+    padding:15px 0 35px;
+}
+
+.section-head{
+    text-align:center;
+    margin-bottom:24px;
+}
+
+.section-head h5{
+    color:var(--gold);
+    letter-spacing:3px;
+    font-size:13px;
+}
+
+.section-head h2{
+    font-size:28px;
+    letter-spacing:2px;
+}
+
+.line{
+    width:60px;
+    height:3px;
+    background:var(--gold);
+    margin:8px auto 0;
+}
+
+.work-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:16px;
+}
+
+.work-card{
+    text-align:center;
+}
+
+.work-card img{
+    width:100%;
+    height:135px;
+    object-fit:cover;
+    border-radius:7px;
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+.work-card p{
+    font-size:13px;
+    margin-top:10px;
+}
+
+.view-btn{
+    display:block;
+    width:max-content;
+    margin:20px auto 0;
+    border:1px solid var(--gold);
+    padding:12px 35px;
+    border-radius:7px;
+    font-size:13px;
+}
+
+/* SERVICES */
+.services{
+    border-top:1px solid rgba(255,255,255,0.1);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    padding:35px 0;
+}
+
+.services-wrap{
+    display:grid;
+    grid-template-columns:220px repeat(5, 1fr);
+    gap:30px;
+    align-items:center;
+}
+
+.service-title h5{
+    color:var(--gold);
+    letter-spacing:3px;
+    font-size:13px;
+}
+
+.service-title h2{
+    font-size:28px;
+    margin-top:5px;
+}
+
+.service-title .line{
+    margin:10px 0 0;
+}
+
+.service-box{
+    border-left:1px solid rgba(255,255,255,0.18);
+    padding-left:25px;
+}
+
+.service-box .icon{
+    color:var(--gold);
+    font-size:35px;
+    margin-bottom:12px;
+}
+
+.service-box h3{
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+.service-box p{
+    color:#cfcfcf;
+    font-size:12px;
+    line-height:1.6;
+}
+
+/* FOOTER */
+.footer-top{
+    padding:25px 0;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+}
+
+.footer-flex{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1.2fr 1fr 1fr;
+    gap:22px;
+    align-items:center;
+}
+
+.footer-flex h2{
+    font-size:22px;
+    margin-bottom:6px;
+}
+
+.footer-flex p{
+    color:#d0d0d0;
+    font-size:13px;
+}
+
+.footer-item{
+    color:#d0d0d0;
+    font-size:13px;
+    border-left:1px solid rgba(255,255,255,0.18);
+    padding-left:25px;
+}
+
+.footer-item span{
+    color:var(--gold);
+    margin-right:8px;
+}
+
+.follow{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.follow p{
+    color:var(--gold);
+    font-weight:600;
+}
+
+.footer-bottom{
+    padding:16px 0;
+    font-size:12px;
+    color:#cfcfcf;
+}
+
+.footer-bottom .container{
+    display:flex;
+    justify-content:space-between;
+}
+
+.heart{
+    color:red;
+}
+
+/* RESPONSIVE */
+@media(max-width:1200px){
+    .work-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .about-card{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .contact-details{
+        border-left:none;
+        padding-left:0;
+    }
+
+    .detail{
+        justify-content:center;
+    }
+
+    .services-wrap{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:768px){
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .talk-btn{
+        display:none;
+    }
+
+    .hero{
+        min-height:auto;
+        padding-bottom:70px;
+        background-position:center;
+    }
+
+    .hero-content{
+        text-align:center;
+        padding-top:60px;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .script{
+        font-size:36px;
+    }
+
+    .hero-buttons,
+    .socials{
+        justify-content:center;
+    }
+
+    .about-card{
+        width:90%;
+        padding:25px;
+    }
+
+    .container{
+        width:90%;
+    }
+
+    .work-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .services-wrap{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .service-box{
+        border-left:none;
+        padding-left:0;
+    }
+
+    .footer-flex{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-item{
+        border-left:none;
+        padding-left:0;
+    }
+
+    .follow{
+        justify-content:center;
+    }
+
+    .footer-bottom .container{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+}
+
+@media(max-width:480px){
+    .work-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/navbar.png" alt="Sahee Designs Logo">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="talk-btn">➤ Let’s Talk</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h4>HELLO, I'M</h4>
+        <h1>SAHEE <span>DESIGNS</span></h1>
+        <div class="script">Graphic Designer</div>
+
+        <p>
+            I create visual identities that inspire, engage and leave a lasting impression.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-gold">View My Work →</a>
+            <a href="#contact" class="btn btn-outline">Contact Me →</a>
+        </div>
+
+        <div class="socials">
+            <a href="#">IG</a>
+            <a href="#">WA</a>
+            <a href="#">Bē</a>
+            <a href="#">Dr</a>
+        </div>
+    </div>
+</section>
+
+<section class="about-card" id="about">
+    <div class="about-img-box">
+        <img src="images/image.png" alt="About Image">
+        <div class="signature">Sahee</div>
+    </div>
+
+    <div class="about-text">
+        <div class="small-title">ABOUT ME</div>
+        <h2>Creative Mind, Passionate Designer</h2>
+
+        <p>
+            I’m a Graphic Designer who loves turning ideas into creative visuals.
+            I specialize in Logo Design, Branding, Social Media Designs, Banners,
+            and Print Designs. My goal is to help businesses stand out with designs
+            that speak and connect.
+        </p>
+
+        <a href="#" class="cv-btn">Download CV ↓</a>
+    </div>
+
+    <div class="contact-details">
+        <div class="detail">
+            <div class="detail-icon">☎</div>
+            <div>
+                <h4>Phone</h4>
+                <p>+94 77 225 6286</p>
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-icon">✉</div>
+            <div>
+                <h4>Email</h4>
+                <p>saheedesigns@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-icon">⌖</div>
+            <div>
+                <h4>Location</h4>
+                <p>Sri Lanka</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+    <div class="container">
+        <div class="section-head">
+            <h5>MY PORTFOLIO</h5>
+            <h2>Selected Works</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="work-grid">
+            <div class="work-card">
+                <img src="images/logo.png" alt="Logo Design">
+                <p>Logo Design</p>
+            </div>
+
+            <div class="work-card">
+                <img src="images/logo1.png" alt="Logo Design">
+                <p>Logo Design</p>
+            </div>
+
+            <div class="work-card">
+                <img src="images/work3.png" alt="Social Media Post">
+                <p>Social Media Post</p>
+            </div>
+
+            <div class="work-card">
+                <img src="images/work4.png" alt="Banner Design">
+                <p>Banner Design</p>
+            </div>
+
+            <div class="work-card">
+                <img src="images/work5.png" alt="Business Card">
+                <p>Business Card</p>
+            </div>
+
+            <div class="work-card">
+                <img src="images/work6.png" alt="Flyer Design">
+                <p>Flyer Design</p>
+            </div>
+        </div>
+
+        <a href="#" class="view-btn">View All Works →</a>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <div class="container services-wrap">
+        <div class="service-title">
+            <h5>WHAT I DO</h5>
+            <h2>My Services</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">◎</div>
+            <h3>Branding</h3>
+            <p>Complete branding solutions that help your business stand out.</p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">▣</div>
+            <h3>Social Media Design</h3>
+            <p>Eye-catching social media posts that engage your audience.</p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">▤</div>
+            <h3>Banner Design</h3>
+            <p>Professional banners for web, ads, and promotional needs.</p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">▣</div>
+            <h3>Print Design</h3>
+            <p>Flyers, posters, business cards and more print-ready designs.</p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">💡</div>
+            <h3>Creative Design</h3>
+            <p>Creative solutions for all your design needs.</p>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <div class="footer-top">
+        <div class="container footer-flex">
+            <div>
+                <h2>Let’s Work Together!</h2>
+                <p>Have a project in mind? Let’s create something amazing together.</p>
+            </div>
+
+            <div class="footer-item">
+                <span>☎</span> +94 77 225 6286
+            </div>
+
+            <div class="footer-item">
+                <span>✉</span> saheedesigns@gmail.com
+            </div>
+
+            <div class="footer-item">
+                <span>⌖</span> Sri Lanka
+            </div>
+
+            <div class="follow">
+                <p>Follow Me</p>
+                <div class="socials">
+                    <a href="#">IG</a>
+                    <a href="#">WA</a>
+                    <a href="#">Bē</a>
+                    <a href="#">Dr</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <p>© 2024 Sahee Designs. All Rights Reserved.</p>
+            <p>Designed with <span class="heart">♥</span> by Sahee Designs</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
